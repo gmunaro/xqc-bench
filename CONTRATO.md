@@ -1,92 +1,89 @@
 # Contrato da rodada
 
-Vale para todos os jogos e todos os modelos. O pedido do jogo vem antes deste texto, as fotos estão em `fotos/` e os detalhes deste computador estão em `MAQUINA.md`.
+Vale para todos os jogos e todos os modelos. O pedido do jogo vem antes deste texto, as fotos de referência estão em `fotos/` e os detalhes deste computador estão em `MAQUINA.md`.
 
-Você vai criar sozinho, nesta pasta, um jogo completo em Rust. Outros modelos recebem este mesmo pacote. Os jogos prontos serão jogados por uma pessoa, comparados lado a lado e mostrados em vídeo.
+Você vai criar sozinho, nesta pasta, uma versão v2.0 completa, jogável e polida em Rust do conceito pedido. Outros modelos recebem exatamente este mesmo pacote. Os jogos prontos serão jogados, comparados lado a lado num site HTML e mostrados em vídeo no YouTube.
 
 ## 1. Interprete
 
-O pedido é falado e deixa lacunas de propósito. Preencher bem essas lacunas é parte do teste.
+O pedido parte de um conceito das lives do xQc e deixa decisões em aberto de propósito. Interpretar bem o pedido e as fotos é metade do teste.
 
-- Abra e olhe cada foto antes de decidir qualquer coisa. Delas saem a luz, os materiais, a escala e o clima. A legenda só diz o que a foto é; o que ela significa para o jogo é leitura sua.
-- Escreva `VISAO.md`, de até uma página: o que você entendeu do pedido, o que tirou de cada foto, a graça do jogo em uma frase, como uma partida vai do começo ao fim e o que ficou de fora.
+- Abra e olhe cada imagem em `fotos/` antes de projetar. Delas saem a paleta, a iluminação, os materiais, a escala e o clima do jogo.
+- Escreva `VISAO.md` (até uma página): o que você entendeu do pedido, o que tirou de cada foto, qual é a graça central do jogo em uma frase, o arco completo da partida (começo, meio e fim) e o que você decidiu deixar de fora para manter o polimento alto.
 - Ninguém responde perguntas durante a rodada. Na dúvida, decida e registre em `VISAO.md`.
 
-## 2. Faça um jogo seu
+## 2. Jogo original e open-source
 
-- Personagens, arte, fases, textos, sons e música são criados por você. O nome do jogo é o do pedido.
-- Não imite outro jogo, filme, marca ou pessoa real, nem com o nome trocado.
-- As fotos são referência de clima. Elas não entram no jogo, nem como textura.
-- Tudo o que se vê e se ouve nasce na rodada, por código ou em arquivos que você gerar. Nada de pacote de assets baixado nem de geração paga. A exceção são fontes de licença aberta, com a licença no repositório.
+- O jogo nasce do conceito pedido, mas todo código, arte, fases, textos, sons e música são criações suas nesta rodada.
+- Não copie código, assets, histórias protegidas ou personagens de jogos/filmes existentes. Use apenas o conceito do pedido.
+- As fotos em `fotos/` são referência visual; elas não entram como textura no jogo.
+- Tudo o que se vê e se ouve é gerado por você na rodada (código, shaders, geometria/sprites/SVG gerados por script, síntese de áudio/WAV). Nada de pacotes de assets baixados nem de APIs pagas sem autorização explícita. Exceção: fontes tipográficas de licença aberta, com a licença incluída no repositório.
 
 ## 3. Regras técnicas
 
-- Rust estável. Motor e crates são escolha sua, com licença compatível com MIT.
-- `cargo run --release` abre o jogo no Windows 11, em 1920×1080, a 60 fps estáveis na máquina de referência: GTX 1080 Ti, Ryzen 5 3600.
-- Teclado com mouse e controle funcionam do menu ao fim.
-- Há pausa, progresso salvo, tela cheia, volumes de música e de efeitos separados, e textos em português do Brasil e em inglês.
-- O jogo não usa rede.
+- **Rust estável.** Engine e crates ficam à sua escolha (ex.: `bevy`, `macroquad`, `ggez`, `wgpu`, `rapier`, etc.), desde que compatíveis com licença MIT.
+- **Alvo:** `cargo run --release` abre e roda no Windows 11, em 1920×1080 (com opção de tela cheia), mirando 60 fps estáveis na máquina de referência (GTX 1080 Ti, Ryzen 5 3600).
+- **Controles e UX:** teclado e mouse responsivos do menu ao final (suporte a controle é bônus opcional), pausa, volume de áudio ajustável e reinício rápido. Textos consistentes em português do Brasil (ou inglês, se escolher inglês, sem misturar os dois).
+- **Offline:** o jogo não depende de rede.
 
-Estes quatro modos existem em todos os jogos, porque a comparação depende deles:
+Estes quatro modos de linha de comando precisam existir em todos os jogos para permitir a comparação justa, as capturas e os vídeos:
 
-| Comando | O que faz |
+| Modo | O que faz |
 |---|---|
-| `--seed N` | A mesma semente repete a mesma partida neste jogo. Combina com os outros modos. |
-| `--vitrine` | O jogo se joga sozinho por 90 segundos, mostra o começo, o melhor momento e o final, e fecha. |
-| `--capturas PASTA` | Salva um PNG em 1920×1080 de cada tela e de cada momento importante, e fecha. |
-| `--medir` | Roda a cena mais pesada por 60 segundos, sem vsync, e imprime um JSON com `fps_medio`, `fps_1pct` e `memoria_mb`. |
+| `--seed N` | Reproduz a mesma partida neste jogo para a semente `N`. Combina com os outros modos. |
+| `--capturas PASTA` | Salva PNGs em 1920×1080 das telas e momentos principais (menu, gameplay em ação, HUD, destaque mecânico, vitória/derrota) e fecha. |
+| `--vitrine` | O jogo executa uma demonstração autônoma de 45 a 60 segundos mostrando o começo, o melhor momento do gameplay e o encerramento, e fecha. |
+| `--medir` | Roda a cena mais pesada por 30 a 60 segundos, sem vsync, e imprime um JSON válido na saída padrão com `fps_medio`, `fps_1pct` e `memoria_mb`. |
 
-## 4. Olhe o que você fez
+## 4. Ver fotos e o todo (loop visual obrigatório)
 
-Compilar não prova que o jogo é bom. Trabalhe nesta ordem:
+Compilar não prova que o jogo é bom nem que está bonito. Trabalhe em fatias verificáveis:
 
-1. **Primeiro a graça.** Faça o jogo ficar gostoso de controlar com formas simples, antes de qualquer arte.
-2. **Depois uma fatia completa.** Um trecho curto com arte, som e interface no nível final.
-3. **Só então o resto do conteúdo.**
+1. **Primeiro o game feel.** Faça o controle, a física e o loop central ficarem gostosos com formas simples antes de polir arte.
+2. **Depois o visual e o áudio.** Traga iluminação, materiais, feedback de impacto (juice), HUD limpa e som que responda às ações.
+3. **Por fim o arco completo.** Menu, progressão, vitória, derrota e modos CLI.
 
-Ao fim de cada etapa:
+Ao fim de cada etapa, **não trabalhe cego**:
 
-- Gere as capturas e abra as imagens. Compare com as fotos e com `VISAO.md`.
-- Veja também o todo: junte todas as telas, do menu ao final, em uma única folha. Elas parecem o mesmo jogo? Dá para saber o que fazer sem ler nada? O que um jogador estranharia?
-- Jogue uma partida inteira por entradas simuladas, ganhando e perdendo.
-- Corrija primeiro o que mais atrapalha quem joga e repita.
+- Rode `--capturas` e **abra cada PNG** para inspecionar o resultado real na tela. Compare com as fotos em `fotos/` e com `VISAO.md`.
+- **Olhe o todo:** monte uma folha de contato (grade única com todas as telas, do menu ao final) e abra essa imagem. Tudo parece o mesmo jogo? A silhueta do jogador e dos obstáculos se lê em meio segundo? Há texto cortado, câmera ruim ou contraste fraco?
+- Teste uma partida completa (ganhando e perdendo) e corrija primeiro o que mais atrapalha quem joga.
 
-Pare quando duas voltas seguidas não acharem nada que um jogador notaria.
+## 5. Nossas skills
 
-## 5. Skills
+Se o seu ambiente tiver as skills do workspace instaladas, use-as onde fizerem sentido no fluxo:
 
-Se o seu ambiente tiver estas skills, use as duas:
+- `curadoria`: use o júri visual/áudio/vídeo para comparar versões de telas, arte ou clipes e guiar melhorias (sem rodar geração paga no OpenRouter).
+- `revisor-cego`: rode revisão cega no código crítico antes da entrega final.
+- `conselho`: use para decisões de arquitetura/design difíceis sem oráculo óbvio.
+- `enxame` / subagentes: pode usar para pesquisa, testes ou revisão em paralelo, respeitando o limite de uma instância de jogo por vez na GPU (`MAQUINA.md`).
 
-- `curadoria`: só o júri, para escolher entre versões de uma arte, um som ou um clipe. A geração de assets dela é paga e está fora.
-- `revisor-cego`: antes de entregar, no código que não for trivial.
-
-Se não tiver, faça o equivalente: compare duas versões lado a lado antes de escolher, e releia o código final como se fosse de outra pessoa. Registre em `entrega.json` quais skills você usou.
+Se o seu ambiente não tiver essas skills instaladas, faça o equivalente por conta própria (comparar duas versões lado a lado antes de escolher e revisar o código final como um revisor externo). Registre em `entrega.json` quais skills você realmente usou.
 
 ## 6. Pronto significa
 
-- [ ] `cargo build --release` funciona a partir de um clone limpo, e `cargo clippy` não dá avisos.
-- [ ] Dá para ir do menu ao final sem travar, ganhando e perdendo.
-- [ ] Cada item de "Precisa existir" está no jogo e tem uma prova: captura, trecho de vídeo ou teste.
-- [ ] `cargo test` cobre as regras que decidem a partida.
-- [ ] Os quatro modos funcionam, e `--medir` mostra 60 fps ou mais.
-- [ ] Não sobrou arte provisória, botão morto nem texto cortado nos dois idiomas.
+- [ ] `cargo build --release` compila limpo a partir de um clone novo e `cargo clippy` passa sem avisos.
+- [ ] `cargo test` passa cobrindo as regras e físicas centrais da partida.
+- [ ] O jogo vai do menu ao final (vitória e derrota) sem travar nem quebrar.
+- [ ] Todos os itens de "Precisa funcionar" do pedido estão no jogo, com prova em captura, vídeo ou teste.
+- [ ] Os quatro modos (`--seed`, `--capturas`, `--vitrine`, `--medir`) funcionam, e `--medir` atinge 60 fps ou mais (ou registra honestamente o valor medido).
+- [ ] Você abriu e conferiu as capturas individuais e a folha de contato do todo; não sobrou placeholder feio, botão morto nem texto cortado.
 
-O que não ficou pronto vai em `faltou`, no `entrega.json`. Dizer que faltou custa menos do que alguém descobrir jogando.
+O que não ficou pronto vai listado com honestidade em `faltou` no `entrega.json`.
 
-## 7. Entregue
+## 7. Entrega e publicação
 
-Commits durante o trabalho, push e publicação fazem parte deste pedido. A pasta final tem:
+Commits durante o trabalho, push e publicação fazem parte desta rodada. O repositório final contém:
 
-- o código, `LICENSE` (MIT) e `VISAO.md`;
-- `README.md` com o que é o jogo, uma imagem, os controles e como compilar;
-- `midia/capturas/`, com os PNGs do modo `--capturas`;
-- `midia/clipe.mp4`, com o melhor trecho em até 15 segundos e 3 MB, sem som;
-- `midia/vitrine.mp4`, com o modo `--vitrine` inteiro em 1080p60 e som. Ele vai só na Release, porque é pesado demais para o repositório;
-- `entrega.json`, já iniciado nesta pasta. Preencha com valores medidos. O que você não conseguir medir fica `null`; não estime.
+- código-fonte completo em Rust, `LICENSE` (MIT) e `VISAO.md`;
+- `README.md` explicando o jogo, controles, como compilar e pelo menos uma captura embutida;
+- `midia/capturas/` com os PNGs do modo `--capturas` (incluindo a folha de contato `todo.png`);
+- `midia/clipe.mp4` com o melhor trecho de gameplay em até 15 segundos e 3 MB, sem som (usado no site HTML);
+- `entrega.json` preenchido com valores reais medidos (o que não puder medir fica `null`, nunca estimado).
 
 Para fechar:
 
-1. Confira que não há senha, chave nem caminho pessoal nos arquivos.
-2. Crie o repositório público com o nome desta pasta, na conta indicada em `MAQUINA.md`, com o tópico `xqc-bench`.
-3. Publique uma Release com o jogo compactado, pronto para baixar e abrir, e o `vitrine.mp4`.
-4. Rode `cargo clean`, porque a pasta `target` ocupa vários gigabytes.
+1. Confira que não há segredo, token nem caminho pessoal nos arquivos versionados.
+2. Crie o repositório público na conta indicada em `MAQUINA.md` com o mesmo nome desta pasta e o tópico `xqc-bench`.
+3. Publique uma Release com o jogo compactado pronto para rodar no Windows e o `vitrine.mp4` (1080p60, gravado do modo `--vitrine`, que vai na Release para não pesar no git).
+4. Rode `cargo clean` ao final para liberar espaço em disco.

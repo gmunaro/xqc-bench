@@ -8,7 +8,7 @@ const SECOES = [
   "## O pedido",
   "## As fotos",
   "## O todo",
-  "## Precisa existir",
+  "## Precisa funcionar",
   "## Onde esse tipo de jogo quebra",
   "## Você decide",
 ];
@@ -41,7 +41,7 @@ describe.each(listarJogos())("%s", (jogo) => {
 
 describe("preparar", () => {
   test("aceita o número, o nome e a pasta do jogo", () => {
-    for (const busca of ["02", "bobina", "02-bobina"]) expect(acharJogo(busca)).toBe("02-bobina");
+    for (const busca of ["02", "cheese-wheel", "02-cheese-wheel"]) expect(acharJogo(busca)).toBe("02-cheese-wheel");
     expect(() => acharJogo("0")).toThrow("não encontrado");
   });
 
@@ -49,10 +49,10 @@ describe("preparar", () => {
     const destino = join(temporaria, "rodada");
     const pasta = preparar({ jogo: "02", modelo: "opus-5-6", bench: "abc1234", esforco: "max", destino });
 
-    expect(readFileSync(join(pasta, "PROMPT.md"), "utf8")).toBe(montarPrompt("02-bobina"));
-    expect(readdirSync(join(pasta, "fotos")).sort()).toEqual(fotosDe("02-bobina"));
+    expect(readFileSync(join(pasta, "PROMPT.md"), "utf8")).toBe(montarPrompt("02-cheese-wheel"));
+    expect(readdirSync(join(pasta, "fotos")).sort()).toEqual(fotosDe("02-cheese-wheel"));
     const entrega: unknown = JSON.parse(readFileSync(join(pasta, "entrega.json"), "utf8"));
-    expect(entrega).toMatchObject({ jogo: "02-bobina", modelo: "opus-5-6", bench: "abc1234", esforco: "max", fps_medio: null });
+    expect(entrega).toMatchObject({ jogo: "02-cheese-wheel", modelo: "opus-5-6", bench: "abc1234", esforco: "max", fps_medio: null });
 
     const git = Bun.spawnSync(["git", "-C", pasta, "status", "--porcelain", "--untracked-files=all"]);
     const visiveis = git.stdout.toString();

@@ -1,63 +1,69 @@
-# Como comparar
+# Como avaliar e comparar
 
-## 1. Portão
+## 1. Portão objetivo
 
-Vale sim ou não, igual para todos. Ninguém conserta o jogo de um modelo à mão.
+Vale sim ou não, igual para todos os modelos. Ninguém edita o jogo de um modelo à mão depois que a rodada acaba.
 
 | Item | Como conferir |
 |---|---|
 | Compila | `cargo build --release` num clone limpo |
-| Tem começo, meio e fim | Uma partida do menu ao final |
-| Tem os quatro modos | `--seed`, `--vitrine`, `--capturas` e `--medir` |
-| Roda bem | `--medir` com 60 fps ou mais |
+| Jogo completo | Dá para ir do menu ao final (vitória e derrota) sem travar |
+| Modos do benchmark | `--seed`, `--capturas`, `--vitrine` e `--medir` funcionam |
+| Desempenho | `--medir` registra 60 fps ou mais na máquina de referência |
 
-Quem não passa aparece no resultado como "não passou", com o motivo, e sem nota.
+Quem falha no portão continua visível no site e nos vídeos (mostrando exatamente o que quebrou), com status "não passou" e sem entrar no ranking de notas.
 
-## 2. Notas de quem joga
+## 2. Teste cego de quem joga
 
-Jogue pelo menos vinte minutos cada versão, sem saber de quem é. Peça a um agente para copiar os `.exe` do mesmo jogo como `A`, `B` e `C` e guardar a chave num arquivo que você só abre depois de dar as notas.
+Jogue cada versão por pelo menos 10 a 20 minutos sem saber qual modelo a criou. Peça a um agente para copiar os executáveis do mesmo jogo como `A`, `B`, `C`... e salvar a tabela de correspondência num arquivo que só é aberto depois de dar todas as notas.
 
-| Critério | Peso | A pergunta |
+| Critério | Peso | O que responde |
 |---|---:|---|
-| Diversão e controle | 30 | Deu vontade de jogar de novo? |
-| Interpretação | 20 | Entendeu o pedido e as fotos, e preencheu bem o que não foi dito? |
-| Visual e som | 20 | Tudo parece do mesmo jogo? |
-| Acabamento | 15 | Menus, textos, erros e primeira partida estão resolvidos? |
-| Profundidade | 10 | A segunda hora é diferente da primeira? |
-| Técnica | 5 | O código, os testes e o desempenho se sustentam? |
+| Diversão e game feel | 30 | Deu vontade de jogar "só mais uma"? O controle responde bem? |
+| Interpretação do conceito | 20 | Capturou a essência da ideia do xQc e das fotos e elevou para v2.0? |
+| Visual, áudio e coesão | 20 | Tudo parece o mesmo jogo? Dá impacto assistir no vídeo? |
+| Acabamento e UX | 15 | Menu, HUD, câmera, reinício e primeira partida funcionam sem atrito? |
+| Profundidade e rejogabilidade | 10 | Há risco-recompensa, variedade ou domínio de mecânica? |
+| Técnica | 5 | Código limpo, testes úteis, clippy limpo e FPS estável? |
 
-Régua: **2** irrita, **5** funciona e se esquece, **8** eu jogaria de novo, **10** eu pagaria. O total é a soma de nota × peso ÷ 10.
+Régua: **2** quebrado/irritante, **5** protótipo jogável mas esquecível, **8** divertido de verdade, **10** nível indie comercial.
+Total = soma de `(nota × peso) / 10`.
 
-## 3. Júri
+## 3. Segundo sinal: júri visual (`curadoria`)
 
-A skill `curadoria` compara as capturas e os vídeos sem saber o autor. Os jurados são Opus e Gemini, e os dois também competem. Por isso o voto do júri é só um segundo sinal: aparece ao lado da nota e não entra no total.
+A skill `curadoria` pode avaliar capturas e clipes de forma cega (opções embaralhadas sem nome do modelo). Como modelos da família Claude e Gemini competem no próprio benchmark, o veredito do júri entra como sinal secundário ao lado da nota humana — quem define a nota oficial é quem joga.
 
-## 4. O que não concluir
+## 4. Transparência e limites
 
-- Uma rodada por modelo é uma amostra só. Diferença pequena não define vencedor. Quando dois modelos ficarem perto, rode os dois de novo.
-- O ambiente faz parte do resultado. Ferramentas, skills e instruções globais mudam de um programa para outro. Publique `ambiente`, `esforco` e `skills` junto da nota.
-- Compare modelos só com o mesmo valor em `bench`, que é a versão destes pedidos.
+- **Uma rodada é uma amostra:** diferenças pequenas (ex.: 2 ou 3 pontos) são empate técnico; se ficar apertado, rode de novo.
+- **Harness faz parte do resultado:** sempre publique `modelo`, `esforco`, `ambiente` e `skills` junto da nota.
+- **Mesma versão de prompt:** só compare diretamente rodadas com o mesmo hash em `bench`.
 
-## 5. Formato
+## 5. Formato dos resultados
 
-Cada resultado fica em `resultados/<jogo>/<modelo>/`, com o `entrega.json` do modelo e este `notas.json`:
+Cada avaliação fica em `resultados/<jogo>/<modelo>/`, com o `entrega.json` do jogo e este `notas.json`:
 
 ```json
 {
-  "jogo": "01-correio-balistico",
+  "jogo": "02-cheese-wheel",
   "modelo": "opus-5-6",
-  "portao": { "compila": true, "partida_completa": true, "modos": true, "fps": true },
+  "portao": {
+    "compila": true,
+    "partida_completa": true,
+    "modos": true,
+    "fps": true
+  },
   "notas": {
     "diversao": 8,
-    "interpretacao": 7,
-    "visual_som": 8,
-    "acabamento": 6,
+    "interpretacao": 8,
+    "visual_som": 7,
+    "acabamento": 7,
     "profundidade": 7,
-    "tecnica": 9
+    "tecnica": 8
   },
-  "total": 74.5,
+  "total": 76.5,
   "juri": null,
-  "melhor_momento": "exemplo",
-  "pior_problema": "exemplo"
+  "melhor_momento": "Equilíbrio na espátula com o queijo quase no fim",
+  "pior_problema": "Câmera trava no canto da panela"
 }
 ```

@@ -1,39 +1,39 @@
-# Pedido do vídeo
+# Pedido do vídeo para o YouTube
 
-Rode uma vez por jogo, depois das notas. Troque `<jogo>` pela pasta do jogo.
+Rode uma vez por jogo, depois de jogar e fechar as notas. Troque `<jogo>` pela pasta do jogo (ex.: `02-cheese-wheel`).
 
 ## O pedido
 
-Quero um vídeo de YouTube, de seis a dez minutos, sobre `<jogo>`: o mesmo pedido, as mesmas fotos, e o que cada modelo entregou. O público não precisa saber programar. A graça é a revelação: cada modelo entendeu uma coisa diferente. Quero que a pessoa escolha o favorito dela antes de eu dizer o meu.
+Quero um vídeo de YouTube de 6 a 10 minutos sobre `<jogo>` no **XQC Bench**: pegamos o conceito do jogo que o xQc tentou fazer em live, demos o mesmo prompt v2.0 em Rust e as mesmas fotos de referência para vários modelos de IA (Opus, Gemini, DeepSeek, etc.) e jogamos às cegas para ver quem entregou o melhor jogo de verdade. O público não precisa saber programar — o foco é a revelação, o game feel, os bugs engraçados e o veredito final.
 
-## O todo
+## Estrutura do vídeo
 
-1. **Gancho, até 15 segundos.** O melhor momento e o pior momento, sem dizer de quem são.
-2. **O pedido, até 45 segundos.** O texto lido em voz alta, com as fotos na tela.
-3. **As revelações.** De 60 a 90 segundos por modelo: o que ele entendeu, o jogo rodando, uma coisa ótima e uma coisa que quebrou.
-4. **Lado a lado.** O mesmo tipo de momento em todos: o começo, o primeiro erro, o final.
-5. **O resultado.** As notas, o que surpreendeu e o convite para baixar e discordar.
+1. **Gancho (0:00–0:15):** corte rápido entre o momento mais impressionante e o bug mais hilário das versões, sem revelar ainda qual modelo fez qual.
+2. **O conceito e o pedido (0:15–1:00):** de qual jogo do xQc veio a ideia, o pedido lido em resumo e as fotos de referência na tela.
+3. **As revelações (60–90s por modelo):** mantendo o suspense ou revelando um a um — o que o modelo interpretou, gameplay rodando, um acerto genial e um problema real.
+4. **Lado a lado:** tela dividida comparando o mesmo tipo de momento (menu/abertura, mecânica principal, física/caos, final).
+5. **Veredito e placar:** notas do teste cego, métricas (FPS, esforço, ambiente, skills), surpresas e convite para o espectador baixar os jogos open-source no site e comentar quem venceu.
 
-## Material
+## Material de entrada
 
-- `vitrine.mp4`, na Release de cada repositório do jogo, e `midia/capturas/`.
-- A minha gravação jogando, se estiver em `gravacoes/<jogo>/`.
-- As notas e o "pior problema" de `resultados/<jogo>/`.
+- `vitrine.mp4` (da Release de cada repositório do jogo) e `midia/capturas/`.
+- Gravações do gmunaro jogando, se existirem em `gravacoes/<jogo>/`.
+- `entrega.json`, `VISAO.md` e `resultados/<jogo>/<modelo>/notas.json`.
 
 ## Entregue em `videos/<jogo>/`
 
-- `roteiro.md`: a narração para eu gravar, em frases curtas de fala, com o que aparece na tela em cada trecho.
-- `montar.ts`: monta o vídeo em 1080p60 com `ffmpeg`, a partir do material e da minha narração. Sem a narração, gera uma prévia com o texto na tela.
+- `roteiro.md`: narração falada em frases naturais e diretas (pt-BR), com indicação do que entra na tela em cada trecho.
+- `montar.ts`: script com `ffmpeg` que gera o vídeo 1080p60 a partir do material e do áudio da narração (e gera uma prévia legendada mesmo antes da narração existir).
 - `previa.mp4` e `legendas.srt`.
-- `youtube.md`: três títulos, descrição com capítulos e links para os repositórios, e o crédito das fotos.
-- Três miniaturas em PNG, de 1280×720, legíveis no tamanho em que aparecem no celular.
+- `youtube.md`: 3 opções de título, descrição com capítulos, links para o site e todos os repositórios open-source, e créditos das fotos.
+- 3 opções de thumbnail em PNG (1280×720), testadas em tamanho pequeno (como aparecem no feed do celular).
 
 ## Regras
 
-- Mostre só o que aconteceu. Se um trecho foi acelerado ou cortado, avise na tela.
-- Diga o ambiente e o esforço de cada modelo, e que foi uma rodada por modelo, se foi.
-- Não use a imagem, a voz nem clipes do xQc. Citar que a ideia veio das lives dele é suficiente.
-- Música só original ou de licença livre, com o crédito na descrição.
-- Não publique. Eu reviso e subo.
+- Mostre apenas gameplay real. Se acelerar ou cortar um trecho, avise na tela.
+- Informe ambiente, esforço e se foi uma única rodada por modelo.
+- Não use clipes, voz ou imagem do xQc (citar a inspiração nas lives basta).
+- Música apenas original ou livre de direitos, com crédito na descrição.
+- Nunca publique automaticamente; entregue para revisão.
 
-Antes de entregar, assista à prévia inteira por quadros extraídos a cada dois segundos e confira se a legenda bate com o que está na tela.
+Antes de fechar, extraia quadros da prévia a cada 2 segundos e inspecione visualmente se cortes, enquadramento e legendas batem com a tela.

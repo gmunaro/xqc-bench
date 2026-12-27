@@ -1,32 +1,35 @@
-# Pedido do site
+# Pedido do site HTML de comparação
 
-Rode uma vez, neste repositório, quando pelo menos dois modelos tiverem terminado o mesmo jogo.
+Rode neste repositório quando pelo menos dois modelos tiverem entregue o mesmo jogo.
 
 ## O pedido
 
-Quero um site para mostrar o que cada modelo fez com o mesmo pedido. A pessoa chega pelo vídeo, no celular, e em dez segundos entende a ideia: um pedido, as mesmas fotos, vários jogos diferentes. O que ela quer é ver um ao lado do outro e discutir quem ganhou. O site mostra, e os números ficam por perto para quem duvidar.
+Quero um site HTML estático, rápido e bonito para mostrar o **XQC Bench**: o mesmo pedido (baseado no jogo do xQc), as mesmas fotos de referência e o que cada modelo de IA conseguiu criar em Rust. Quem chega pelo vídeo no YouTube abre no celular e em dez segundos entende a disputa, assiste aos clipes lado a lado, vê as notas e baixa o executável para jogar.
 
-## O todo
+## Estrutura do site
 
-- **Início:** os dez jogos, cada um com as versões dos modelos rodando em clipes curtos. Jogo que ninguém fez ainda aparece como "em breve".
-- **Página do jogo:** primeiro o pedido e as fotos, exatamente como o modelo recebeu. Depois as versões lado a lado, com os clipes tocando ao mesmo tempo. Em seguida o que cada modelo entendeu, tirado de `VISAO.md`, as capturas, as notas e o que faltou.
-- **Página do modelo:** todos os jogos dele, com tempo, tokens, ambiente e skills usadas.
-- **Como funciona:** o contrato, os critérios e os limites da comparação, em linguagem comum.
+- **Home (Placar + Vitrine):** os 10 jogos do XQC Bench em cards visuais, mostrando quais modelos já completaram cada um (com clipe curto rodando em hover/visibilidade) e o ranking agregado de quem passou no portão. Jogos ainda sem rodada aparecem como "em breve".
+- **Página do jogo:**
+  1. O conceito original da live + o pedido exato (`PEDIDO.md`) e as fotos de referência (`fotos/`), como os modelos receberam.
+  2. **Comparação lado a lado:** os clipes dos modelos tocando sincronizados + slider/galeria de capturas (`midia/capturas/`).
+  3. **O que cada modelo interpretou:** resumo de `VISAO.md`, motor Rust escolhido, skills usadas, FPS/memória de `entrega.json`, notas de `notas.json`, melhor momento e pior problema.
+  4. Links diretos: repositório open-source, download da Release (`.exe`) e vídeo no YouTube.
+- **Página do modelo:** todos os jogos daquele modelo, taxa de aprovação no portão, médias por critério, tempo, tokens, esforço, ambiente e skills usadas.
+- **Metodologia:** resumo claro de `CONTRATO.md` e `AVALIACAO.md`, explicando o teste cego e os limites da comparação.
 
 ## De onde vêm os dados
 
-- Os jogos são os repositórios públicos da conta com o tópico `xqc-bench`. De cada um, leia `entrega.json`, `VISAO.md`, `midia/capturas/` e `midia/clipe.mp4`.
-- As notas estão em `resultados/<jogo>/<modelo>/notas.json`, no formato de `AVALIACAO.md`.
-- Valor que não existe aparece como "não medido". Não complete, não estime e não invente ordem entre modelos.
+- Dos repositórios públicos da conta com tópico `xqc-bench`: `entrega.json`, `VISAO.md`, `midia/capturas/` e `midia/clipe.mp4`.
+- De `resultados/<jogo>/<modelo>/notas.json` neste repositório.
+- Campo `null` ou ausente aparece como "não medido" — nunca estime ou invente nota.
 
 ## Precisa existir
 
-1. HTML, CSS e JavaScript estáticos em `site/`, publicados no GitHub Pages. Um comando atualiza os dados.
-2. Clipes sem som, que só tocam quando aparecem na tela. O vídeo inteiro fica no YouTube.
-3. Leitura boa em 390 px de largura, no claro e no escuro, com teclado e com movimento reduzido.
-4. Link para o código, para baixar o `.exe` e para o vídeo de cada versão.
-5. Crédito das fotos, tirado de `CREDITOS.md`, e o aviso de que o projeto não tem ligação com o xQc.
+1. HTML, CSS e JS estáticos em `site/`, prontos para GitHub Pages, com um script `bun atualizar-site` que coleta os dados.
+2. Clipes leves (<= 3 MB, sem som) que só dão play quando entram na viewport (`IntersectionObserver`).
+3. Responsivo real (390 px no celular até 1440 px no desktop), tema escuro/claro, navegação por teclado e respeito a `prefers-reduced-motion`.
+4. Créditos das fotos (`CREDITOS.md`) e aviso de projeto independente.
 
 ## Pronto significa
 
-Abra o site em 390 px e em 1440 px, tire capturas de todas as páginas e olhe para elas. Confira que nenhum link quebra e que cada número da tela bate com o arquivo de origem.
+Abra o site em 390 px e 1440 px, tire capturas de todas as páginas e olhe visualmente para elas. Verifique que todos os links funcionam e que cada número exibido bate exatamente com os JSONs de origem.
